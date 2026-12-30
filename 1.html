@@ -140,7 +140,7 @@
             background: #ffffff;
             border-radius: 28px;
             width: 100%;
-            max-width: 540px;
+            max-width: 600px;
             padding: 2.75rem 2.25rem;
             box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
             text-align: center;
@@ -176,7 +176,7 @@
 
         .depts-preview-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 0.85rem;
             margin-bottom: 2rem;
         }
@@ -1306,15 +1306,19 @@
             <div class="depts-preview-grid">
                 <div class="dept-preview-pill">
                     <i class="fa-solid fa-industry"></i>
-                    <span>القسم الصناعي</span>
+                    <span>قسم المصانع</span>
                 </div>
                 <div class="dept-preview-pill">
                     <i class="fa-solid fa-egg"></i>
-                    <span>القسم الإنتاجي</span>
+                    <span>قسم الإنتاج</span>
                 </div>
                 <div class="dept-preview-pill">
                     <i class="fa-solid fa-warehouse"></i>
-                    <span>مراقبة المخزون</span>
+                    <span>قسم المخزون</span>
+                </div>
+                <div class="dept-preview-pill">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                    <span>قسم الموازنات</span>
                 </div>
             </div>
 
@@ -1363,16 +1367,20 @@
     <nav class="dept-tabs-bar">
         <div class="dept-tabs-container">
             <button class="dept-tab-btn active" data-dept="industrial" onclick="switchDepartment('industrial')">
-                <i class="fa-solid fa-industry"></i> القسم الصناعي
+                <i class="fa-solid fa-industry"></i> قسم المصانع
                 <span class="dept-tab-badge" id="badge-tab-industrial">0</span>
             </button>
             <button class="dept-tab-btn" data-dept="poultry" onclick="switchDepartment('poultry')">
-                <i class="fa-solid fa-egg"></i> القسم الإنتاجي
+                <i class="fa-solid fa-egg"></i> قسم الإنتاج
                 <span class="dept-tab-badge" id="badge-tab-poultry">0</span>
             </button>
             <button class="dept-tab-btn" data-dept="inventory" onclick="switchDepartment('inventory')">
-                <i class="fa-solid fa-warehouse"></i> مراقبة المخزون
+                <i class="fa-solid fa-warehouse"></i> قسم المخزون
                 <span class="dept-tab-badge" id="badge-tab-inventory">0</span>
+            </button>
+            <button class="dept-tab-btn" data-dept="budgets" onclick="switchDepartment('budgets')">
+                <i class="fa-solid fa-file-invoice-dollar"></i> قسم الموازنات
+                <span class="dept-tab-badge" id="badge-tab-budgets">0</span>
             </button>
             <button class="dept-tab-btn" data-dept="all" onclick="switchDepartment('all')">
                 <i class="fa-solid fa-list-check"></i> جميع الإدارات
@@ -1387,8 +1395,8 @@
         <!-- Banner -->
         <div class="dept-header-banner">
             <div class="dept-header-info">
-                <h2 id="deptTitleDisplay"><i class="fa-solid fa-industry"></i> متابعة مهام القسم الصناعي</h2>
-                <p id="deptSubtitleDisplay">متابعة خطة العمل والإنجازات الخاصة بالقسم الصناعي</p>
+                <h2 id="deptTitleDisplay"><i class="fa-solid fa-industry"></i> متابعة مهام قسم المصانع</h2>
+                <p id="deptSubtitleDisplay">متابعة خطة العمل والإنجازات الخاصة بقسم المصانع</p>
             </div>
         </div>
 
@@ -1534,9 +1542,10 @@
                 <div class="form-group">
                     <label class="form-label" for="taskDeptSelect">الإدارة / القسم *</label>
                     <select id="taskDeptSelect" class="form-control">
-                        <option value="industrial">القسم الصناعي</option>
-                        <option value="poultry">القسم الإنتاجي</option>
-                        <option value="inventory">مراقبة المخزون</option>
+                        <option value="industrial">قسم المصانع</option>
+                        <option value="poultry">قسم الإنتاج</option>
+                        <option value="inventory">قسم المخزون</option>
+                        <option value="budgets">قسم الموازنات</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -1635,7 +1644,7 @@
         const INITIAL_DEPTS_DATA = {
   "industrial": {
     "id": "industrial",
-    "name": "القسم الصناعي",
+    "name": "قسم المصانع",
     "icon": "fa-industry",
     "tasks": [
       {"id": "ind_1", "title": "ساعات تشغيل الصنف الجديد مجمد فيليه أرجل الدجاج", "status": "تم", "requestDate": "2026-06-01", "completionDate": "", "priority": "عاجل"},
@@ -1672,7 +1681,7 @@
   },
   "poultry": {
     "id": "poultry",
-    "name": "القسم الإنتاجي",
+    "name": "قسم الإنتاج",
     "icon": "fa-egg",
     "tasks": [
       {"id": "pou_1", "title": "دراسة التكلفة المعياريه للمراحل Creat Model", "status": "جارى العمل", "requestDate": "2026-06-01", "completionDate": "", "priority": "عاجل"},
@@ -1698,7 +1707,7 @@
   },
   "inventory": {
     "id": "inventory",
-    "name": "مراقبة المخزون",
+    "name": "قسم المخزون",
     "icon": "fa-warehouse",
     "tasks": [
       {"id": "inv_1", "title": "عدادات سيارات نقل الديزل للمزارع", "status": "لم تنتهي", "requestDate": "2026-04-01", "completionDate": "", "priority": "متوسط"},
@@ -1712,6 +1721,12 @@
       {"id": "inv_9", "title": "تقرير تكلفة التخزين", "status": "جارى العمل", "requestDate": "2026-08-01", "completionDate": "", "priority": "متوسط"},
       {"id": "inv_10", "title": "إنشاء إجراء مخصص فاقد الذره في ينبع", "status": "تم", "requestDate": "2026-08-01", "completionDate": "", "priority": "متوسط"}
     ]
+  },
+  "budgets": {
+    "id": "budgets",
+    "name": "قسم الموازنات",
+    "icon": "fa-file-invoice-dollar",
+    "tasks": []
   }
 };
 
@@ -1731,19 +1746,24 @@
 
         const DEPT_META = {
             "industrial": {
-                name: "القسم الصناعي",
-                subtitle: "متابعة خطة العمل والإنجازات الخاصة بالقسم الصناعي",
+                name: "قسم المصانع",
+                subtitle: "متابعة خطة العمل والإنجازات الخاصة بقسم المصانع",
                 icon: "fa-industry"
             },
             "poultry": {
-                name: "القسم الإنتاجي",
-                subtitle: "متابعة خطة العمل والإنجازات الخاصة بالقسم الإنتاجي",
+                name: "قسم الإنتاج",
+                subtitle: "متابعة خطة العمل والإنجازات الخاصة بقسم الإنتاج",
                 icon: "fa-egg"
             },
             "inventory": {
-                name: "مراقبة المخزون",
-                subtitle: "متابعة مهام وإجراءات وتقارير مراقبة المخزون",
+                name: "قسم المخزون",
+                subtitle: "متابعة مهام وإجراءات وتقارير قسم المخزون",
                 icon: "fa-warehouse"
+            },
+            "budgets": {
+                name: "قسم الموازنات",
+                subtitle: "متابعة خطة العمل والإنجازات الخاصة بقسم الموازنات",
+                icon: "fa-file-invoice-dollar"
             },
             "all": {
                 name: "جميع الإدارات",
@@ -2136,13 +2156,16 @@
             
             let hasDirtyTitles = false;
 
-            ['industrial', 'poultry', 'inventory'].forEach(dept => {
+            ['industrial', 'poultry', 'inventory', 'budgets'].forEach(dept => {
                 if (!data[dept]) {
-                    data[dept] = { id: dept, name: DEPT_META[dept].name, tasks: [] };
-                } else if (!data[dept].tasks) {
-                    data[dept].tasks = [];
-                } else if (!Array.isArray(data[dept].tasks)) {
-                    data[dept].tasks = Object.values(data[dept].tasks);
+                    data[dept] = { id: dept, name: DEPT_META[dept].name, icon: DEPT_META[dept].icon, tasks: [] };
+                } else {
+                    data[dept].name = DEPT_META[dept].name;
+                    if (!data[dept].tasks) {
+                        data[dept].tasks = [];
+                    } else if (!Array.isArray(data[dept].tasks)) {
+                        data[dept].tasks = Object.values(data[dept].tasks);
+                    }
                 }
                 
                 // تنظيف فوري لجميع عناوين المهام المحفوظة وتجريدها تماماً من أي أرقام سابقة
@@ -2264,11 +2287,13 @@
             const indCount = (allTasksData.industrial?.tasks || []).length;
             const pouCount = (allTasksData.poultry?.tasks || []).length;
             const invCount = (allTasksData.inventory?.tasks || []).length;
-            const totalCount = indCount + pouCount + invCount;
+            const budCount = (allTasksData.budgets?.tasks || []).length;
+            const totalCount = indCount + pouCount + invCount + budCount;
 
             document.getElementById('badge-tab-industrial').textContent = indCount;
             document.getElementById('badge-tab-poultry').textContent = pouCount;
             document.getElementById('badge-tab-inventory').textContent = invCount;
+            document.getElementById('badge-tab-budgets').textContent = budCount;
             document.getElementById('badge-tab-all').textContent = totalCount;
         }
 
@@ -2296,7 +2321,7 @@
             allTasksData = normalizeTasksData(allTasksData);
             if (currentDept === 'all') {
                 let combined = [];
-                ['industrial', 'poultry', 'inventory'].forEach(dept => {
+                ['industrial', 'poultry', 'inventory', 'budgets'].forEach(dept => {
                     const list = allTasksData[dept]?.tasks || [];
                     list.forEach((t) => {
                         combined.push({ ...t, deptKey: dept, deptName: DEPT_META[dept].name });

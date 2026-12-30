@@ -669,13 +669,14 @@
 
                     <div class="service-card-body">
                         <p class="service-desc">
-                            نظام تتبع وإدارة المهام التنفيذية للأقسام الرئيسية (القسم الصناعي، القسم الإنتاجي، مراقبة المخزون)، مع قياس نسب الإنجاز والأولويات وإمكانية التحديث السحابي الفوري.
+                            نظام تتبع وإدارة المهام التنفيذية للأقسام الرئيسية (قسم المصانع، قسم الإنتاج، قسم المخزون، قسم الموازنات)، مع قياس نسب الإنجاز والأولويات وإمكانية التحديث السحابي الفوري.
                         </p>
 
                         <div class="service-feature-pills">
-                            <span class="feature-pill"><i class="fa-solid fa-industry"></i> القسم الصناعي</span>
-                            <span class="feature-pill"><i class="fa-solid fa-egg"></i> القسم الإنتاجي</span>
-                            <span class="feature-pill"><i class="fa-solid fa-warehouse"></i> مراقبة المخزون</span>
+                            <span class="feature-pill"><i class="fa-solid fa-industry"></i> قسم المصانع</span>
+                            <span class="feature-pill"><i class="fa-solid fa-egg"></i> قسم الإنتاج</span>
+                            <span class="feature-pill"><i class="fa-solid fa-warehouse"></i> قسم المخزون</span>
+                            <span class="feature-pill"><i class="fa-solid fa-file-invoice-dollar"></i> قسم الموازنات</span>
                             <span class="feature-pill"><i class="fa-solid fa-file-excel"></i> تصدير Excel</span>
                         </div>
 
@@ -895,7 +896,7 @@
             let total = 0;
             let done = 0;
 
-            ['industrial', 'poultry', 'inventory'].forEach(dept => {
+            ['industrial', 'poultry', 'inventory', 'budgets'].forEach(dept => {
                 const list = data[dept]?.tasks || [];
                 const taskArr = Array.isArray(list) ? list : Object.values(list);
                 total += taskArr.length;
@@ -941,15 +942,21 @@
             let matches = [];
 
             // Search in Tasks
+            const deptNames = {
+                industrial: 'قسم المصانع',
+                poultry: 'قسم الإنتاج',
+                inventory: 'قسم المخزون',
+                budgets: 'قسم الموازنات'
+            };
             if (tasksDataCache) {
-                ['industrial', 'poultry', 'inventory'].forEach(dept => {
+                ['industrial', 'poultry', 'inventory', 'budgets'].forEach(dept => {
                     const list = tasksDataCache[dept]?.tasks || [];
                     const taskArr = Array.isArray(list) ? list : Object.values(list);
                     taskArr.forEach(t => {
                         if ((t.title && t.title.toLowerCase().includes(query)) || (t.status && t.status.toLowerCase().includes(query))) {
                             matches.push({
                                 title: t.title,
-                                sub: `قسم: ${tasksDataCache[dept]?.name || dept} | الحالة: ${t.status} | الأولوية: ${t.priority || 'متوسط'}`,
+                                sub: `قسم: ${deptNames[dept] || dept} | الحالة: ${t.status} | الأولوية: ${t.priority || 'متوسط'}`,
                                 url: '1.html',
                                 type: 'مهمة عمل',
                                 badgeBg: '#dcfce7',
