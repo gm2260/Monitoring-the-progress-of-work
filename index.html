@@ -669,7 +669,7 @@
 
                     <div class="service-card-body">
                         <p class="service-desc">
-                            نظام تتبع وإدارة المهام التنفيذية للأقسام الرئيسية (قسم المصانع، قسم الإنتاج، قسم المخزون، قسم الموازنات)، مع قياس نسب الإنجاز والأولويات وإمكانية التحديث السحابي الفوري.
+                            نظام تتبع وإدارة المهام التنفيذية للأقسام الرئيسية (قسم المصانع، قسم الإنتاج، قسم المخزون، قسم الموازنات، نقاط المتابعة)، مع قياس نسب الإنجاز والأولويات وإمكانية التحديث السحابي الفوري.
                         </p>
 
                         <div class="service-feature-pills">
@@ -677,6 +677,7 @@
                             <span class="feature-pill"><i class="fa-solid fa-egg"></i> قسم الإنتاج</span>
                             <span class="feature-pill"><i class="fa-solid fa-warehouse"></i> قسم المخزون</span>
                             <span class="feature-pill"><i class="fa-solid fa-file-invoice-dollar"></i> قسم الموازنات</span>
+                            <span class="feature-pill"><i class="fa-solid fa-clipboard-check"></i> نقاط المتابعة</span>
                             <span class="feature-pill"><i class="fa-solid fa-file-excel"></i> تصدير Excel</span>
                         </div>
 
@@ -896,7 +897,7 @@
             let total = 0;
             let done = 0;
 
-            ['industrial', 'poultry', 'inventory', 'budgets'].forEach(dept => {
+            ['industrial', 'poultry', 'inventory', 'budgets', 'followup'].forEach(dept => {
                 const list = data[dept]?.tasks || [];
                 const taskArr = Array.isArray(list) ? list : Object.values(list);
                 total += taskArr.length;
@@ -946,10 +947,11 @@
                 industrial: 'قسم المصانع',
                 poultry: 'قسم الإنتاج',
                 inventory: 'قسم المخزون',
-                budgets: 'قسم الموازنات'
+                budgets: 'قسم الموازنات',
+                followup: 'نقاط المتابعة'
             };
             if (tasksDataCache) {
-                ['industrial', 'poultry', 'inventory', 'budgets'].forEach(dept => {
+                ['industrial', 'poultry', 'inventory', 'budgets', 'followup'].forEach(dept => {
                     const list = tasksDataCache[dept]?.tasks || [];
                     const taskArr = Array.isArray(list) ? list : Object.values(list);
                     taskArr.forEach(t => {

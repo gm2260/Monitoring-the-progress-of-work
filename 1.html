@@ -140,7 +140,7 @@
             background: #ffffff;
             border-radius: 28px;
             width: 100%;
-            max-width: 600px;
+            max-width: 680px;
             padding: 2.75rem 2.25rem;
             box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
             text-align: center;
@@ -176,7 +176,7 @@
 
         .depts-preview-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 0.85rem;
             margin-bottom: 2rem;
         }
@@ -1320,6 +1320,10 @@
                     <i class="fa-solid fa-file-invoice-dollar"></i>
                     <span>قسم الموازنات</span>
                 </div>
+                <div class="dept-preview-pill">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                    <span>نقاط المتابعة</span>
+                </div>
             </div>
 
             <button class="btn-enter-system" onclick="enterDashboard()">
@@ -1381,6 +1385,10 @@
             <button class="dept-tab-btn" data-dept="budgets" onclick="switchDepartment('budgets')">
                 <i class="fa-solid fa-file-invoice-dollar"></i> قسم الموازنات
                 <span class="dept-tab-badge" id="badge-tab-budgets">0</span>
+            </button>
+            <button class="dept-tab-btn" data-dept="followup" onclick="switchDepartment('followup')">
+                <i class="fa-solid fa-clipboard-check"></i> نقاط المتابعة
+                <span class="dept-tab-badge" id="badge-tab-followup">0</span>
             </button>
             <button class="dept-tab-btn" data-dept="all" onclick="switchDepartment('all')">
                 <i class="fa-solid fa-list-check"></i> جميع الإدارات
@@ -1546,6 +1554,7 @@
                         <option value="poultry">قسم الإنتاج</option>
                         <option value="inventory">قسم المخزون</option>
                         <option value="budgets">قسم الموازنات</option>
+                        <option value="followup">نقاط المتابعة</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -1727,6 +1736,12 @@
     "name": "قسم الموازنات",
     "icon": "fa-file-invoice-dollar",
     "tasks": []
+  },
+  "followup": {
+    "id": "followup",
+    "name": "نقاط المتابعة",
+    "icon": "fa-clipboard-check",
+    "tasks": []
   }
 };
 
@@ -1764,6 +1779,11 @@
                 name: "قسم الموازنات",
                 subtitle: "متابعة خطة العمل والإنجازات الخاصة بقسم الموازنات",
                 icon: "fa-file-invoice-dollar"
+            },
+            "followup": {
+                name: "نقاط المتابعة",
+                subtitle: "متابعة النقاط والملاحظات والتكليفات الخاصة",
+                icon: "fa-clipboard-check"
             },
             "all": {
                 name: "جميع الإدارات",
@@ -2156,7 +2176,7 @@
             
             let hasDirtyTitles = false;
 
-            ['industrial', 'poultry', 'inventory', 'budgets'].forEach(dept => {
+            ['industrial', 'poultry', 'inventory', 'budgets', 'followup'].forEach(dept => {
                 if (!data[dept]) {
                     data[dept] = { id: dept, name: DEPT_META[dept].name, icon: DEPT_META[dept].icon, tasks: [] };
                 } else {
@@ -2288,12 +2308,14 @@
             const pouCount = (allTasksData.poultry?.tasks || []).length;
             const invCount = (allTasksData.inventory?.tasks || []).length;
             const budCount = (allTasksData.budgets?.tasks || []).length;
-            const totalCount = indCount + pouCount + invCount + budCount;
+            const folCount = (allTasksData.followup?.tasks || []).length;
+            const totalCount = indCount + pouCount + invCount + budCount + folCount;
 
             document.getElementById('badge-tab-industrial').textContent = indCount;
             document.getElementById('badge-tab-poultry').textContent = pouCount;
             document.getElementById('badge-tab-inventory').textContent = invCount;
             document.getElementById('badge-tab-budgets').textContent = budCount;
+            document.getElementById('badge-tab-followup').textContent = folCount;
             document.getElementById('badge-tab-all').textContent = totalCount;
         }
 
@@ -2321,7 +2343,7 @@
             allTasksData = normalizeTasksData(allTasksData);
             if (currentDept === 'all') {
                 let combined = [];
-                ['industrial', 'poultry', 'inventory', 'budgets'].forEach(dept => {
+                ['industrial', 'poultry', 'inventory', 'budgets', 'followup'].forEach(dept => {
                     const list = allTasksData[dept]?.tasks || [];
                     list.forEach((t) => {
                         combined.push({ ...t, deptKey: dept, deptName: DEPT_META[dept].name });
